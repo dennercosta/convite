@@ -37,6 +37,7 @@
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     let context, master, buffer, lastTick = -1;
     let enabled = true;
+    let mediaActive = false;
 
     function syncButton() {
       if (!button) return;
@@ -66,7 +67,7 @@
       }
     }
     function tick() {
-      if (!enabled || !context || context.state !== 'running' || document.hidden) return;
+      if (!enabled || mediaActive || !context || context.state !== 'running' || document.hidden) return;
       const now = context.currentTime;
       if (now - lastTick < 0.09) return;
       try {
@@ -103,7 +104,7 @@
       });
       syncButton();
     }
-    return { unlock, tick };
+    return { unlock, tick, setMediaActive(value) { mediaActive = value; } };
   }
 
   const typingSound = createTypingSound();
@@ -111,12 +112,14 @@
   function initMusic() {
     const audio = document.getElementById('trilha-casamento');
     const button = document.getElementById('musica-agradecimento');
+    const guestVideo = document.getElementById('memoria-breno');
     if (!audio || !button) return;
 
     const originalVolume = 0.161;
     let wanted = true;
     let started = false;
     let pending = false;
+    let videoActive = false;
     let fade;
     audio.volume = 0;
     button.hidden = false;
@@ -134,11 +137,11 @@
     function stopFade() { window.clearInterval(fade); }
 
     async function play() {
-      if (pending || !wanted || document.hidden) return;
+      if (pending || !wanted || videoActive || document.hidden) return;
       pending = true;
       try {
         await audio.play();
-        if (!wanted || document.hidden) {
+        if (!wanted || videoActive || document.hidden) {
           audio.pause();
           return;
         }
@@ -165,6 +168,7 @@
       if (event.type === 'keydown' && (event.ctrlKey || event.metaKey || event.altKey)) return;
       removeGestureListeners();
       typingSound.unlock();
+      if (event.target instanceof Element && event.target.closest('video')) return;
       play();
     }
 
@@ -174,6 +178,12 @@
     button.addEventListener('click', () => {
       removeGestureListeners();
       typingSound.unlock();
+      if (videoActive) {
+        wanted = true;
+        guestVideo.pause();
+        play();
+        return;
+      }
       if (!audio.paused || pending) {
         wanted = false;
         stopFade();
@@ -187,6 +197,23 @@
     audio.addEventListener('play', syncButton);
     audio.addEventListener('pause', syncButton);
     audio.addEventListener('error', syncButton);
+    if (guestVideo) {
+      guestVideo.addEventListener('play', () => {
+        videoActive = true;
+        typingSound.setMediaActive(true);
+        stopFade();
+        audio.pause();
+      });
+      const releaseVideo = () => {
+        if (!videoActive) return;
+        videoActive = false;
+        typingSound.setMediaActive(false);
+        if (started && wanted && !document.hidden) play();
+      };
+      guestVideo.addEventListener('pause', releaseVideo);
+      guestVideo.addEventListener('ended', releaseVideo);
+      guestVideo.addEventListener('error', releaseVideo);
+    }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         stopFade();
@@ -371,4 +398,5 @@
   initMusic();
   initTextAndReveal();
 })();
+
 
