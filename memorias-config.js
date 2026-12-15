@@ -1,7 +1,7 @@
 // URLs públicas da página. Não colocar senhas, tokens ou credenciais aqui.
-// guestAppUrl só será preenchida após autorizar e testar o serviço no Google.
+// Envios autorizados pelo proprietário. A galeria exige aprovação no Drive.
 window.MEMORIAS_CASAMENTO = {
   albumUrl: "",
   videoUrl: "",
-  guestAppUrl: ""
+  guestAppUrl: "https://script.google.com/macros/s/AKfycbxpNmIOE7BH--Z7q9iETFZ3gliSKcd8h_mKB-eONskJjwVk818rYjKGh7JEChAsOb_tdQ/exec"
 };
