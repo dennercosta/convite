@@ -44,7 +44,7 @@
         <label class="field">Seu nome<input type="text" name="guestName" required minlength="2" maxlength="70" autocomplete="name"></label>
         <label class="field">Uma legenda <span class="hint">(opcional)</span><textarea name="caption" maxlength="180" rows="2"></textarea></label>
         <label class="file-field">Escolha uma foto ou um vídeo<input id="media" name="media" type="file" required accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,video/mp4,video/quicktime,video/webm,.heic,.heif,.mov"></label>
-        <p class="hint">Uma foto de até 12 MB ou um vídeo de até 25 MB por envio.</p>
+        <p class="hint">Uma foto de até 12 MB ou um vídeo de até 100 MB por envio.</p>
         <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>Autorizo a exibição deste registro e do meu nome na galeria, após aprovação do casal.</span></label>
         <div class="bot-field" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
         <input type="hidden" id="ticket" name="ticket">
@@ -73,22 +73,46 @@
       function resize() { if (connected) notify('height', { height: document.body.scrollHeight + 4 }); }
       function setStatus(message, error) { $('upload-status').textContent=message; $('upload-status').classList.toggle('error',!!error); resize(); }
       function closeMedia() {
-        mediaGeneration++; const video=$('viewer-media').querySelector('video'); if(video) video.pause();
+        mediaGeneration++; mediaBusy=false; const video=$('viewer-media').querySelector('video'); if(video) video.pause();
         $('viewer-media').replaceChildren(); $('viewer').hidden=true;
         if(mediaUrl) URL.revokeObjectURL(mediaUrl); mediaUrl=null; notify('media',{playing:false}); resize();
       }
-      function showMedia(entry) {
-        if(mediaBusy) return; closeMedia(); const generation=mediaGeneration; mediaBusy=true;
-        $('gallery-status').textContent='Preparando esta lembrança…';
-        google.script.run.withSuccessHandler(result => {
-          mediaBusy=false;
-          if(generation!==mediaGeneration) return;
-          if(!result || !result.ok) { $('gallery-status').textContent=result && result.message || 'Não foi possível abrir esta lembrança.'; resize(); return; }
+      const rpc = (method, ...args) => new Promise((resolve,reject) => {
+        google.script.run.withSuccessHandler(resolve).withFailureHandler(()=>reject(new Error('A conexão foi interrompida. Tente novamente.')))[method](...args);
+      });
+      const readBase64 = blob => new Promise((resolve,reject) => {
+        const reader=new FileReader(); reader.onload=()=>resolve(String(reader.result).split(',')[1]);
+        reader.onerror=()=>reject(new Error('Não foi possível ler o arquivo. Escolha novamente.')); reader.readAsDataURL(blob);
+      });
+      function decodedBytes(base64) {
+        const decoded=atob(base64); const bytes=new Uint8Array(decoded.length);
+        for(let i=0;i<decoded.length;i++)bytes[i]=decoded.charCodeAt(i); return bytes;
+      }
+      async function showMedia(entry) {
+        if(mediaBusy)return; closeMedia(); const generation=mediaGeneration; mediaBusy=true;
+        $('viewer').hidden=false; $('viewer').setAttribute('aria-busy','true');
+        $('viewer-caption').textContent=''; $('gallery-status').textContent='Preparando esta lembrança…'; resize();
+        try {
+          const result=await rpc('getApprovedMedia',entry.id);
+          if(generation!==mediaGeneration)return;
+          if(!result || !result.ok)throw new Error(result && result.message || 'Não foi possível abrir esta lembrança.');
           const allowed=['image/jpeg','image/png','image/webp','image/avif','video/mp4','video/webm','video/quicktime'];
-          if(!allowed.includes(result.mime)) return;
-          const decoded=atob(result.base64); const bytes=new Uint8Array(decoded.length);
-          for(let i=0;i<decoded.length;i++) bytes[i]=decoded.charCodeAt(i);
-          mediaUrl=URL.createObjectURL(new Blob([bytes],{type:result.mime}));
+          if(!allowed.includes(result.mime))throw new Error('Este formato não pode ser aberto.');
+          const parts=[];
+          if(result.chunked) {
+            let offset=0;
+            while(offset<result.size) {
+              const part=await rpc('getApprovedMediaChunk',result.readTicket,offset);
+              if(generation!==mediaGeneration)return;
+              if(!part || !part.ok || !Number.isInteger(part.next) || part.next<=offset || part.next>result.size)
+                throw new Error(part && part.message || 'Não foi possível carregar o vídeo.');
+              const bytes=decodedBytes(part.base64);
+              if(bytes.length!==part.next-offset)throw new Error('Não foi possível confirmar o vídeo.');
+              parts.push(bytes); offset=part.next;
+              $('gallery-status').textContent='Preparando vídeo… '+Math.round(offset/result.size*100)+'%';
+            }
+          } else parts.push(decodedBytes(result.base64));
+          mediaUrl=URL.createObjectURL(new Blob(parts,{type:result.mime}));
           const element=document.createElement(result.mime.startsWith('video/')?'video':'img');
           if(element.tagName==='VIDEO') {
             element.controls=true; element.playsInline=true; element.preload='metadata';
@@ -99,8 +123,9 @@
           element.addEventListener('error',()=>{ $('gallery-status').textContent='Seu navegador não conseguiu abrir este formato. O registro continua guardado com o casal.'; resize(); });
           element.src=mediaUrl; $('viewer-media').append(element);
           $('viewer-caption').textContent=entry.guestName+(entry.caption?' — '+entry.caption:'');
-          $('viewer').hidden=false; $('gallery-status').textContent=''; resize(); $('viewer').scrollIntoView({block:'nearest'});
-        }).withFailureHandler(()=>{mediaBusy=false; $('gallery-status').textContent='Não foi possível abrir agora. Tente novamente.'; resize();}).getApprovedMedia(entry.id);
+          $('gallery-status').textContent=''; $('viewer').scrollIntoView({block:'nearest'});
+        } catch(error) {if(generation===mediaGeneration)$('gallery-status').textContent=error.message;}
+        finally {if(generation===mediaGeneration){mediaBusy=false;$('viewer').removeAttribute('aria-busy');resize();}}
       }
       function loadGallery() {
         closeMedia(); $('gallery-status').textContent='Carregando as lembranças…'; $('previous').disabled=true; $('next').disabled=true;
@@ -128,17 +153,39 @@
         }).withFailureHandler(()=>{$('gallery-status').textContent='Não foi possível carregar as lembranças agora.'; $('previous').disabled=false; $('next').disabled=false; resize();}).listApproved(page);
       }
       $('ticket').value=ticket;
-      $('upload-form').addEventListener('submit',event=>{
-        event.preventDefault(); if(!connected || !$('upload-form').reportValidity()) return;
+      $('upload-form').addEventListener('submit',async event=>{
+        event.preventDefault(); const form=$('upload-form'); if(!connected || !form.reportValidity())return;
         const file=$('media').files[0]; const isVideo=file && (/^video\//.test(file.type)||/\.(mp4|mov|webm)$/i.test(file.name));
-        if(!file || file.size>(isVideo?25:12)*1024*1024) {setStatus('Use uma foto de até 12 MB ou um vídeo de até 25 MB.',true);return;}
-        $('submit').disabled=true; setStatus('Enviando sua lembrança. Aguarde sem fechar esta página…');
-        google.script.run.withSuccessHandler(result=>{
-          $('submit').disabled=false;
-          if(!result || !result.ok) {setStatus(result && result.message || 'Não foi possível enviar agora.',true);return;}
-          ticket=result.ticket; $('ticket').value=ticket; $('media').value='';
+        if(!file || file.size>(isVideo?100:12)*1024*1024){setStatus('Use uma foto de até 12 MB ou um vídeo de até 100 MB.',true);return;}
+        $('submit').disabled=true; setStatus('Preparando sua lembrança…');
+        try {
+          let result;
+          if(isVideo) {
+            const begin=await rpc('startVideoUpload',{guestName:form.elements.namedItem('guestName').value,
+              caption:form.elements.namedItem('caption').value,consent:form.elements.namedItem('consent').checked,
+              website:form.elements.namedItem('website').value,ticket:ticket,size:file.size,header:await readBase64(file.slice(0,64))});
+            if(!begin || !begin.ok)throw new Error(begin && begin.message || 'Não foi possível iniciar o envio.');
+            let offset=begin.offset; result=begin;
+            while(offset<file.size) {
+              const bytes=await readBase64(file.slice(offset,Math.min(file.size,offset+4*1024*1024)));
+              let part;
+              for(let attempt=0;attempt<4;attempt++) {
+                try {part=await rpc('uploadVideoChunk',begin.uploadId,offset,bytes);}
+                catch(error){if(attempt===3)throw error;part={ok:false,retryable:true};}
+                if(part && part.ok)break;
+                if(!part || !part.retryable || attempt===3)throw new Error(part && part.message || 'A conexão foi interrompida. Tente novamente sem atualizar a página.');
+                await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));
+              }
+              if(!Number.isInteger(part.offset)||part.offset<=offset||part.offset>file.size)throw new Error('Não foi possível confirmar o progresso. Tente novamente.');
+              offset=part.offset;result=part;setStatus('Enviando sua lembrança… '+Math.round(offset/file.size*100)+'%. Aguarde sem fechar esta página.');
+            }
+            if(!result.complete)throw new Error('Não foi possível confirmar o envio. Tente novamente sem atualizar a página.');
+          } else result=await rpc('submitMemory',form);
+          if(!result || !result.ok)throw new Error(result && result.message || 'Não foi possível enviar agora.');
+          ticket=result.ticket;$('ticket').value=ticket;$('media').value='';
           setStatus('Recebemos sua lembrança! Ela ficará guardada e só aparecerá aqui após aprovação de Denner e Nágila.');
-        }).withFailureHandler(()=>{$('submit').disabled=false;setStatus('Não conseguimos confirmar o envio. Aguarde e tente novamente sem atualizar a página.',true);}).submitMemory($('upload-form'));
+        } catch(error){setStatus(error.message,true);}
+        finally{$('submit').disabled=false;}
       });
       $('previous').addEventListener('click',()=>{page=Math.max(0,page-1);loadGallery();});
       $('next').addEventListener('click',()=>{page++;loadGallery();});

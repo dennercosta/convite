@@ -21,7 +21,9 @@ como texto, sem interpretar HTML.
 
 ## Limites
 
-- Fotos: 12 MiB. Vídeos: 25 MiB. Um arquivo por envio.
+- Fotos: 12 MiB. Vídeos: 100 MiB. Um arquivo por envio.
+- Vídeos são enviados em partes de até 4 MiB, com progresso e retomada na mesma página.
+- A reprodução também carrega o vídeo em partes, somente após a aprovação.
 - Limite de novos envios: 350 MiB e 100 arquivos por dia.
 - Reserva total conservadora: 1,5 GiB de arquivos enviados por este serviço.
 - As contagens não diminuem ao excluir ou mover arquivos. O proprietário pode
@@ -45,6 +47,8 @@ Para disponibilizar o formulário sem exigir login dos convidados, é necessári
 autorizar o script e implantar como app da Web, executado pelo proprietário,
 com acesso para qualquer pessoa. O Google solicita acesso ao Drive devido ao
 serviço DriveApp; o código limita suas operações às pastas configuradas.
+O envio de vídeos em partes usa a API do Drive por UrlFetchApp. O token OAuth e
+a URL da sessão de envio permanecem exclusivamente no servidor.
 
 O serviço público contém apenas recebimento e consulta de conteúdo aprovado.
 Essa autorização não torna as pastas do Drive públicas.
@@ -60,6 +64,8 @@ O convite original e os registros existentes do Supabase não são alterados.
 O teste security-check.cjs verifica isolamento de pendentes, ausência de leitura
 de arquivos arbitrários, aprovação e retirada no servidor, consentimento,
 assinaturas de arquivos, bilhetes assinados, repetição de envio e cotas.
+Também verifica o limite exato de 100 MiB, recusa de arquivos maiores, repetição
+idempotente de partes, leituras assinadas e revogação ao retirar da pasta aprovada.
 
 Antes de ativar, conferir também o envio real no navegador, um arquivo pendente,
 uma aprovação manual, a galeria e o retorno da música após reproduzir um vídeo.
@@ -83,3 +89,17 @@ navegador: o seletor não retornou um evento de escolha de arquivo. A gravação
 validada diretamente pela função do serviço com dois arquivos identificados de
 teste. É necessário confirmar um envio pelo formulário no celular antes de
 considerar essa etapa da interface validada.
+
+
+## Atualização de 100 MiB — 15/12/2026
+
+A implantação existente foi atualizada para a versão 2, preservando a mesma URL.
+Um arquivo técnico de 104.857.600 bytes foi gravado no Drive real em 25 partes
+de 4 MiB. O serviço rejeitou um arquivo de 100 MiB + 1 byte e impediu a leitura
+do arquivo pendente. O teste foi guardado em Não publicar, fora da galeria.
+
+Na página pública foram conferidos o limite de 100 MB, a abertura e reprodução
+de um MP4 pelo novo carregamento em partes, a pausa da música durante o vídeo
+e sua retomada ao fechar. O MP4 técnico foi retirado de Aprovados ao final; os
+registros reais dos convidados foram preservados. A seleção e o envio pela
+interface continuam sujeitos à limitação da automação descrita acima.
