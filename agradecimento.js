@@ -32,6 +32,82 @@
     intro.textContent = 'Reviva conosco os abraços, os sorrisos e a alegria desse dia. Os registros disponíveis estão nos links abaixo.';
   }
 
+  function createTypingSound() {
+    const button = document.getElementById('efeitos-agradecimento');
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let context, master, buffer, lastTick = -1;
+    let enabled = true;
+
+    function syncButton() {
+      if (!button) return;
+      button.hidden = !AudioContext;
+      const label = enabled ? 'Desativar som de digitação' : 'Ativar som de digitação';
+      button.setAttribute('aria-pressed', String(enabled));
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      const text = button.querySelector('[data-effects-label]');
+      if (text) text.textContent = label;
+    }
+    function unlock() {
+      if (!enabled || !AudioContext) return;
+      try {
+        if (!context) {
+          context = new AudioContext();
+          master = context.createGain();
+          master.gain.value = 0.65;
+          master.connect(context.destination);
+          buffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.038), context.sampleRate);
+          const samples = buffer.getChannelData(0);
+          for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+        }
+        context.resume().catch(() => {});
+      } catch {
+        // O texto continua mesmo se o navegador não oferecer áudio.
+      }
+    }
+    function tick() {
+      if (!enabled || !context || context.state !== 'running' || document.hidden) return;
+      const now = context.currentTime;
+      if (now - lastTick < 0.09) return;
+      try {
+        const source = context.createBufferSource();
+        const filter = context.createBiquadFilter();
+        const gain = context.createGain();
+        source.buffer = buffer;
+        filter.type = 'bandpass';
+        filter.frequency.value = 1600;
+        filter.Q.value = 0.6;
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(0.045, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.038);
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(master);
+        source.onended = () => {
+          source.disconnect();
+          filter.disconnect();
+          gain.disconnect();
+        };
+        source.start(now);
+        source.stop(now + 0.038);
+        lastTick = now;
+      } catch {
+        // Uma falha de áudio nunca interrompe a mensagem.
+      }
+    }
+    if (button) {
+      button.addEventListener('click', () => {
+        enabled = !enabled;
+        if (enabled) unlock();
+        syncButton();
+      });
+      syncButton();
+    }
+    return { unlock, tick };
+  }
+
+  const typingSound = createTypingSound();
+
   function initMusic() {
     const audio = document.getElementById('trilha-casamento');
     const button = document.getElementById('musica-agradecimento');
@@ -85,9 +161,10 @@
       document.removeEventListener('keydown', firstGesture);
     }
     function firstGesture(event) {
-      if (event.target instanceof Element && event.target.closest('#musica-agradecimento')) return;
+      if (event.target instanceof Element && event.target.closest('.audio-control')) return;
       if (event.type === 'keydown' && (event.ctrlKey || event.metaKey || event.altKey)) return;
       removeGestureListeners();
+      typingSound.unlock();
       play();
     }
 
@@ -96,6 +173,7 @@
     document.addEventListener('keydown', firstGesture);
     button.addEventListener('click', () => {
       removeGestureListeners();
+      typingSound.unlock();
       if (!audio.paused || pending) {
         wanted = false;
         stopFade();
@@ -122,93 +200,175 @@
   function initTextAndReveal() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
-    const jobs = new Map();
+
     const targets = Array.from(document.querySelectorAll('[data-reveal]'));
+    const records = Array.from(document.querySelectorAll('[data-typewriter]')).map(element => ({
+      element, text: element.textContent.trim(), ink: null, timer: null, index: 0, state: 'pending'
+    })).filter(record => record.text);
+    const header = document.querySelector('.site-header');
+    let active = null;
+    let frame = null;
+    let followTimer = null;
+    let settleTimer = null;
+    let scrolling = false;
+    let disposed = false;
+    let revealObserver, readingObserver;
 
-    function finish(job) {
-      window.clearTimeout(job.timer);
-      job.ink.textContent = job.text;
-      job.ink.classList.remove('is-typing');
-      job.element.dataset.typewriterState = 'done';
-      jobs.delete(job.element);
+    function visibility(record) {
+      const rect = record.element.getBoundingClientRect();
+      const top = (header ? header.getBoundingClientRect().bottom : 80) + 12;
+      const bottom = window.innerHeight - 24;
+      const height = rect.height || rect.bottom - rect.top;
+      const visible = Math.max(0, Math.min(rect.bottom, bottom) - Math.max(rect.top, top));
+      return {
+        ratio: height > 0 ? visible / Math.min(height, Math.max(1, bottom - top)) : 0,
+        passed: height > 0 && rect.bottom <= top
+      };
     }
-    function typeText(element) {
-      if (element.dataset.typewriterState) return;
-      const text = element.textContent.trim();
-      if (!text) return;
-
-      const accessible = document.createElement('span');
-      accessible.className = 'sr-only';
-      accessible.textContent = text;
-      const space = document.createElement('span');
-      space.className = 'typing-space';
-      space.setAttribute('aria-hidden', 'true');
-      space.textContent = text;
-      const ink = document.createElement('span');
-      ink.className = 'typing-ink is-typing';
-      ink.setAttribute('aria-hidden', 'true');
-
-      // Reserva a altura completa e mantém uma única leitura para leitores de tela.
-      element.replaceChildren(accessible, space, ink);
-      element.classList.add('typewriter');
-      element.dataset.typewriterState = 'typing';
-      const letters = Array.from(text);
-      const job = { element, ink, text, timer: null, index: 0 };
-      jobs.set(element, job);
-
-      function tick() {
-        if (reduceMotion.matches) { finish(job); return; }
-        if (document.hidden) {
-          job.timer = window.setTimeout(tick, 250);
+    function finish(record) {
+      window.clearTimeout(record.timer);
+      record.timer = null;
+      record.ink.textContent = record.text;
+      record.ink.classList.remove('is-typing');
+      record.state = 'done';
+      record.element.dataset.typewriterState = 'done';
+      if (active === record) active = null;
+    }
+    function schedulePump() {
+      if (disposed || frame !== null) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = null;
+        pump();
+      });
+    }
+    function queueNext() {
+      window.clearTimeout(followTimer);
+      followTimer = window.setTimeout(schedulePump, 250);
+    }
+    function tick(record) {
+      record.timer = null;
+      if (disposed || active !== record) return;
+      if (document.hidden) return;
+      if (reduceMotion.matches) { showEverything(); return; }
+      if (visibility(record).ratio < 0.15) {
+        finish(record);
+        queueNext();
+        return;
+      }
+      record.index += 1;
+      const character = record.letters[record.index - 1];
+      record.ink.textContent = record.letters.slice(0, record.index).join('');
+      if (record.index % 3 === 0 && character.trim()) typingSound.tick();
+      if (record.index >= record.letters.length) {
+        finish(record);
+        queueNext();
+        return;
+      }
+      const delay = character === '\n' ? 240 : /[.!?]/.test(character) ? 180 : /[,;]/.test(character) ? 85 : 24;
+      record.timer = window.setTimeout(() => tick(record), delay);
+    }
+    function start(record) {
+      active = record;
+      record.state = 'typing';
+      record.element.dataset.typewriterState = 'typing';
+      record.ink.classList.add('is-typing');
+      record.timer = window.setTimeout(() => tick(record), 400);
+    }
+    function pump() {
+      if (disposed || document.hidden) return;
+      // Completa sem som o que já passou pela tela; não acumula uma fila invisível.
+      for (const record of records) {
+        if (record.state === 'pending' && visibility(record).passed) finish(record);
+      }
+      if (active) {
+        if (visibility(active).ratio >= 0.15) {
+          if (active.timer === null) active.timer = window.setTimeout(() => tick(active), 24);
           return;
         }
-        job.index += 1;
-        ink.textContent = letters.slice(0, job.index).join('');
-        if (job.index >= letters.length) { finish(job); return; }
-        const character = letters[job.index - 1];
-        const delay = character === '\n' ? 240 : /[.!?]/.test(character) ? 180 : /[,;]/.test(character) ? 85 : 24;
-        job.timer = window.setTimeout(tick, delay);
+        finish(active);
       }
-      job.timer = window.setTimeout(tick, 400);
+      if (scrolling) return;
+      // A ordem é a do documento. Só existe uma mensagem ativa.
+      const next = records.find(record => record.state === 'pending' && visibility(record).ratio >= 0.35);
+      if (next) start(next);
     }
-    function reveal(element) {
-      element.classList.add('is-visible');
-      element.querySelectorAll('[data-typewriter]').forEach(typeText);
+    function onScroll() {
+      scrolling = true;
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        scrolling = false;
+        schedulePump();
+      }, 110);
+      schedulePump();
+    }
+    function showEverything() {
+      if (disposed) return;
+      disposed = true;
+      window.clearTimeout(followTimer);
+      window.clearTimeout(settleTimer);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      revealObserver?.disconnect();
+      readingObserver?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', schedulePump);
+      document.removeEventListener('visibilitychange', schedulePump);
+      document.documentElement.classList.remove('motion-ready');
+      for (const record of records) {
+        if (record.ink) finish(record);
+        else record.element.textContent = record.text;
+      }
     }
 
-    let observer;
     try {
-      observer = new IntersectionObserver((entries) => {
+      revealObserver = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          reveal(entry.target);
-          observer.unobserve(entry.target);
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
         }
       }, { threshold: 0.06, rootMargin: '0px 0px 45px 0px' });
 
+      readingObserver = new IntersectionObserver(schedulePump, {
+        threshold: [0, 0.15, 0.35, 0.6, 1],
+        rootMargin: '0px 0px -24px 0px'
+      });
+      for (const record of records) {
+        const accessible = document.createElement('span');
+        accessible.className = 'sr-only';
+        accessible.textContent = record.text;
+        const space = document.createElement('span');
+        space.className = 'typing-space';
+        space.setAttribute('aria-hidden', 'true');
+        space.textContent = record.text;
+        record.ink = document.createElement('span');
+        record.ink.className = 'typing-ink';
+        record.ink.setAttribute('aria-hidden', 'true');
+        record.letters = Array.from(record.text);
+        record.element.replaceChildren(accessible, space, record.ink);
+        record.element.classList.add('typewriter');
+        record.element.dataset.typewriterState = 'pending';
+        readingObserver.observe(record.element);
+      }
       for (const target of targets) {
         const bounds = target.getBoundingClientRect();
-        if (bounds.top < window.innerHeight && bounds.bottom > 80) reveal(target);
-        observer.observe(target);
+        if (bounds.top < window.innerHeight && bounds.bottom > 80) target.classList.add('is-visible');
+        revealObserver.observe(target);
       }
       document.documentElement.classList.add('motion-ready');
-
-      function showEverything() {
-        document.documentElement.classList.remove('motion-ready');
-        observer.disconnect();
-        for (const job of Array.from(jobs.values())) finish(job);
-      }
-      reduceMotion.addEventListener('change', (event) => {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', schedulePump);
+      document.addEventListener('visibilitychange', schedulePump);
+      window.addEventListener('beforeprint', showEverything);
+      reduceMotion.addEventListener('change', event => {
         if (event.matches) showEverything();
       });
-      window.addEventListener('beforeprint', showEverything);
+      schedulePump();
     } catch {
-      document.documentElement.classList.remove('motion-ready');
-      if (observer) observer.disconnect();
-      for (const job of Array.from(jobs.values())) finish(job);
+      showEverything();
     }
   }
 
   initMusic();
   initTextAndReveal();
 })();
+

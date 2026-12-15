@@ -193,3 +193,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid #839bb3; outline-offs
   .typing-space { visibility: visible; }
   .typing-ink { display: none; }
 }
+
+/* Pessoas e equipes que fizeram parte do casamento. */
+.honoree-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 25px 36px; margin: 26px auto 28px; max-width: 650px; }
+.thanks-note .honoree-label { margin: 0 auto 10px; font: 400 .875rem/1.7 var(--sans); color: var(--muted); }
+.thanks-note .honoree-names { margin: 0 auto 22px; font: 500 1.85rem/1.3 var(--serif); color: var(--ink); }
+.honoree-columns .honoree-names { margin-bottom: 0; }
+.honoree-list { list-style: none; margin: 0; padding: 0; color: var(--ink); font: 500 1.55rem/1.65 var(--serif); }
+.ceremony-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 32px; margin: 28px auto; max-width: 560px; }
+.ceremony-roles dt { color: var(--muted); font: 400 .875rem/1.7 var(--sans); }
+.ceremony-roles dd { margin: 6px 0 0; color: var(--ink); font: 500 1.75rem/1.3 var(--serif); }
+.professional-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; margin: 12px auto 25px; }
+.professional-links a { font-size: .875rem; color: #4c6883; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.effects-toggle { right: max(80px, calc(env(safe-area-inset-right) + 80px)); }
+.effects-toggle[aria-pressed="false"] { color: #7a838b; background: #f0efeb; border-color: #c8c0b1; }
+.effects-toggle[aria-pressed="false"] svg { opacity: .5; }
+@media (max-width: 560px) {
+  .honoree-columns { grid-template-columns: 1fr; gap: 25px; margin-block: 23px 28px; }
+  .thanks-note .honoree-names { font-size: 1.7rem; }
+  .ceremony-roles { column-gap: 16px; }
+  .ceremony-roles dd { font-size: 1.55rem; }
+}
+
