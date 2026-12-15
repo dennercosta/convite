@@ -63,3 +63,23 @@ assinaturas de arquivos, bilhetes assinados, repetição de envio e cotas.
 
 Antes de ativar, conferir também o envio real no navegador, um arquivo pendente,
 uma aprovação manual, a galeria e o retorno da música após reproduzir um vídeo.
+
+## Estado da integração
+
+O serviço está implantado como app da Web, executado pelo proprietário, com
+acesso para qualquer pessoa. Essa opção de envio sem login foi autorizada pelo
+proprietário. A URL pública do serviço está em guestAppUrl; nenhum identificador
+de pasta privada precisa entrar na configuração pública do site.
+
+Foram verificados no serviço real: recebimento de JPEG e MP4 na pasta pendente,
+ausência desses arquivos na galeria antes da aprovação, exibição após movê-los
+para Aprovados, abertura da foto, reprodução do vídeo e pausa da música durante
+o vídeo. Os dois arquivos de teste foram retirados de Aprovados e movidos para
+Não publicar. A função temporária de verificação foi removida do editor e não
+integrou a versão publicada.
+
+A seleção de arquivos na interface não pôde ser concluída pela automação do
+navegador: o seletor não retornou um evento de escolha de arquivo. A gravação foi
+validada diretamente pela função do serviço com dois arquivos identificados de
+teste. É necessário confirmar um envio pelo formulário no celular antes de
+considerar essa etapa da interface validada.
