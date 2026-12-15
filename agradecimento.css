@@ -300,6 +300,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #839bb3; outline-offs
 /* Pequenos desenhos dos símbolos levados à cerimônia. */
 .ceremony-roles { gap: 34px 28px; margin-block: 34px; }
 .ceremony-roles > div { min-width: 0; }
+.ceremony-roles > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .ceremony-drawing { display: block; width: 80px; height: 80px; margin: 0 auto 13px; color: #8c754e; stroke-width: 1.15; }
 .symbol-wash { fill: #dcd2bc; fill-opacity: .24; stroke: none; }
 .sermon-remembrance { position: relative; max-width: 490px; margin: 34px auto 0; padding: 28px 28px 32px; border-block: 1px solid #c6b693; }
