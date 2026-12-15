@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--ink:#294763;--gold:#866b3d;--paper:#faf8f2}
+    *{box-sizing:border-box}body{margin:0;padding:12px 6px 20px;background:var(--paper);color:#425668;text-align:center;font:400 15px/1.8 Manrope,Arial,sans-serif}
+    h3,p,figure{margin:0}h3{color:var(--ink);font:400 38px/1.3 'Great Vibes',Georgia,serif}
+    button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.65}
+    button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #839bb3;outline-offset:4px}
+    [hidden]{display:none!important}.upload-paper{position:relative;max-width:570px;margin:0 auto 42px;padding:30px 28px;border:1px solid #c3ae88;border-radius:30px 30px 5px 5px;background:#fffdf7;box-shadow:0 10px 22px -18px #29476355}
+    .upload-paper:before{content:'';position:absolute;inset:6px;pointer-events:none;border:1px solid #e4dac8;border-radius:24px 24px 2px 2px}
+    .intro{margin:12px auto 22px;max-width:450px}.upload-icon{width:36px;height:36px;fill:none;stroke:#9b825a;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+    fieldset{border:0;margin:0;padding:0;min-width:0}label.field{display:block;text-align:left;margin-top:15px;font-size:14px;color:var(--ink)}
+    input[type=text],textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;color:var(--ink);border:1px solid #d5cbb9;border-radius:3px;background:#faf8f2}
+    textarea{resize:vertical;min-height:74px}.file-field{display:block;padding:17px 14px;margin:18px 0 12px;border:1px dashed #b6a17d;border-radius:6px;background:#f7f4ec}
+    input[type=file]{display:block;width:100%;max-width:400px;margin:9px auto 0;font-size:13px}
+    input::file-selector-button{border:1px solid #b8a582;background:#fffdf7;color:var(--ink);padding:8px 10px;margin-right:8px;border-radius:3px;cursor:pointer}
+    .hint{color:#647585;font-size:12px}.consent{display:flex;align-items:flex-start;gap:10px;margin:18px 0;text-align:left;font-size:12px;line-height:1.8}.consent input{width:18px;height:18px;flex-shrink:0;margin:4px 0 0;accent-color:var(--ink)}
+    .script-button{position:relative;min-height:54px;padding:8px 29px;border:1px solid #b9a27b;border-radius:22px 5px;background:var(--ink);color:#fffdf5;font:400 28px/1.35 'Great Vibes',Georgia,serif;box-shadow:0 4px 9px #29476314}
+    .status{min-height:26px;margin-top:15px;font-size:14px}.status.error{color:#8b3e36}.bot-field{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+    .gallery-intro{max-width:520px;margin:12px auto 25px}.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 22px;margin:25px auto;max-width:880px}
+    .guest-card{min-width:0}.open-memory{display:block;width:100%;padding:8px;border:1px solid #baa37b;border-radius:25px 25px 3px 3px;background:#fffdf7;box-shadow:0 6px 15px -10px #29476355;color:var(--ink)}
+    .thumbnail{display:grid;place-items:center;position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid #e0d5c1;border-radius:18px 18px 1px 1px;background:#f0eee7}
+    .thumbnail img{display:block;width:100%;height:100%;object-fit:contain}.placeholder{font-size:42px;font-family:Georgia,serif;color:#9b825a}.play-mark{position:absolute;inset:auto 10px 10px auto;display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:#294763d9;color:#fffdf5;font:16px Arial}
+    .guest-name{margin-top:12px;color:var(--ink);font:500 22px/1.3 'Cormorant Garamond',Georgia,serif;overflow-wrap:anywhere}.guest-caption{margin-top:5px;font-size:12px;overflow-wrap:anywhere}
+    .empty{max-width:510px;margin:22px auto;padding:25px 18px;border-block:1px solid #ded5c5;color:#647585}.pager{display:flex;justify-content:center;gap:16px;margin-top:24px}.pager button,.close-viewer{background:none;border:0;padding:9px 12px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+    .viewer{max-width:640px;margin:25px auto 30px;padding:10px;border:1px solid #baa37b;border-radius:18px;background:#fffdf7;box-shadow:0 10px 25px -20px #29476355}
+    .viewer img,.viewer video{display:block;max-width:100%;max-height:550px;height:auto;margin:auto;background:#f1eee5;object-fit:contain;border-radius:10px}.viewer video{width:100%}
+    .host-message{margin:25px auto;max-width:450px}.host-message a{color:var(--ink)}
+    @media(max-width:560px){body{font-size:14px}.upload-paper{padding:27px 22px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.guest-name{font-size:20px}.upload-paper h3{font-size:35px}.intro{font-size:14px}.viewer video,.viewer img{max-height:460px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <p id="host-message" class="host-message">Abrindo o espaço dos convidados…</p>
+  <div id="content" hidden>
+    <form id="upload-form" class="upload-paper">
+      <svg class="upload-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 17v17h26V17M20 27V5m-8 9 8-9 8 9M11 35h18"/><path d="M7 7c-4-5-9 2-3 5l3 3 3-3c6-3 1-10-3-5" transform="translate(2 0) scale(.7)"/></svg>
+      <h3>Compartilhe uma lembrança</h3>
+      <p class="intro">Um sorriso, um abraço, um instante que você registrou. Vamos adorar guardar o seu olhar sobre esse dia.</p>
+      <fieldset id="fields">
+        <label class="field">Seu nome<input type="text" name="guestName" required minlength="2" maxlength="70" autocomplete="name"></label>
+        <label class="field">Uma legenda <span class="hint">(opcional)</span><textarea name="caption" maxlength="180" rows="2"></textarea></label>
+        <label class="file-field">Escolha uma foto ou um vídeo<input id="media" name="media" type="file" required accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,video/mp4,video/quicktime,video/webm,.heic,.heif,.mov"></label>
+        <p class="hint">Uma foto de até 12 MB ou um vídeo de até 25 MB por envio.</p>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>Autorizo a exibição deste registro e do meu nome na galeria, após aprovação do casal.</span></label>
+        <div class="bot-field" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" id="ticket" name="ticket">
+        <button class="script-button" type="submit" id="submit">Enviar com carinho</button>
+      </fieldset>
+      <p id="upload-status" class="status" role="status" aria-live="polite"></p>
+    </form>
+    <section aria-labelledby="gallery-title">
+      <h3 id="gallery-title">Pelo olhar dos convidados</h3>
+      <p class="gallery-intro">As lembranças compartilhadas por quem viveu esse dia com a gente.</p>
+      <p id="gallery-status" role="status">Carregando as lembranças…</p>
+      <div class="viewer" id="viewer" hidden><div id="viewer-media"></div><p id="viewer-caption"></p><button class="close-viewer" id="close-viewer" type="button">Fechar lembrança</button></div>
+      <div id="gallery" class="gallery-grid"></div>
+      <div class="pager"><button id="previous" type="button" hidden>Anteriores</button><button id="next" type="button" hidden>Próximas</button></div>
+    </section>
+  </div>
+  <script>
+    (() => {
+      'use strict';
+      const nonce = <?!= nonce ?>;
+      const parentOrigin = <?!= origin ?>;
+      let ticket = <?!= ticket ?>;
+      const $ = id => document.getElementById(id);
+      let connected = false, page = 0, mediaUrl = null, mediaGeneration = 0, mediaBusy = false;
+      function notify(type, extra) { window.top.postMessage(Object.assign({ scope:'wedding-memories', nonce, type }, extra || {}), parentOrigin); }
+      function resize() { if (connected) notify('height', { height: document.body.scrollHeight + 4 }); }
+      function setStatus(message, error) { $('upload-status').textContent=message; $('upload-status').classList.toggle('error',!!error); resize(); }
+      function closeMedia() {
+        mediaGeneration++; const video=$('viewer-media').querySelector('video'); if(video) video.pause();
+        $('viewer-media').replaceChildren(); $('viewer').hidden=true;
+        if(mediaUrl) URL.revokeObjectURL(mediaUrl); mediaUrl=null; notify('media',{playing:false}); resize();
+      }
+      function showMedia(entry) {
+        if(mediaBusy) return; closeMedia(); const generation=mediaGeneration; mediaBusy=true;
+        $('gallery-status').textContent='Preparando esta lembrança…';
+        google.script.run.withSuccessHandler(result => {
+          mediaBusy=false;
+          if(generation!==mediaGeneration) return;
+          if(!result || !result.ok) { $('gallery-status').textContent=result && result.message || 'Não foi possível abrir esta lembrança.'; resize(); return; }
+          const allowed=['image/jpeg','image/png','image/webp','image/avif','video/mp4','video/webm','video/quicktime'];
+          if(!allowed.includes(result.mime)) return;
+          const decoded=atob(result.base64); const bytes=new Uint8Array(decoded.length);
+          for(let i=0;i<decoded.length;i++) bytes[i]=decoded.charCodeAt(i);
+          mediaUrl=URL.createObjectURL(new Blob([bytes],{type:result.mime}));
+          const element=document.createElement(result.mime.startsWith('video/')?'video':'img');
+          if(element.tagName==='VIDEO') {
+            element.controls=true; element.playsInline=true; element.preload='metadata';
+            element.addEventListener('play',()=>notify('media',{playing:true}));
+            ['pause','ended','error'].forEach(type=>element.addEventListener(type,()=>notify('media',{playing:false})));
+          } else element.alt=entry.caption || 'Registro compartilhado por '+entry.guestName;
+          element.addEventListener('load',resize); element.addEventListener('loadedmetadata',resize);
+          element.addEventListener('error',()=>{ $('gallery-status').textContent='Seu navegador não conseguiu abrir este formato. O registro continua guardado com o casal.'; resize(); });
+          element.src=mediaUrl; $('viewer-media').append(element);
+          $('viewer-caption').textContent=entry.guestName+(entry.caption?' — '+entry.caption:'');
+          $('viewer').hidden=false; $('gallery-status').textContent=''; resize(); $('viewer').scrollIntoView({block:'nearest'});
+        }).withFailureHandler(()=>{mediaBusy=false; $('gallery-status').textContent='Não foi possível abrir agora. Tente novamente.'; resize();}).getApprovedMedia(entry.id);
+      }
+      function loadGallery() {
+        closeMedia(); $('gallery-status').textContent='Carregando as lembranças…'; $('previous').disabled=true; $('next').disabled=true;
+        google.script.run.withSuccessHandler(result=>{
+          $('previous').disabled=false; $('next').disabled=false;
+          if(!result || !result.ok) { $('gallery-status').textContent=result && result.message || 'Não foi possível carregar agora.'; resize(); return; }
+          $('gallery').replaceChildren();
+          for(const entry of result.items) {
+            const figure=document.createElement('figure'); figure.className='guest-card';
+            const button=document.createElement('button'); button.type='button'; button.className='open-memory';
+            button.setAttribute('aria-label','Abrir '+(entry.kind==='video'?'vídeo':'foto')+' de '+entry.guestName);
+            const thumb=document.createElement('span'); thumb.className='thumbnail';
+            if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(entry.thumbnail)) {
+              const image=document.createElement('img'); image.src=entry.thumbnail; image.alt=''; image.loading='lazy'; thumb.append(image);
+            } else { const mark=document.createElement('span'); mark.className='placeholder'; mark.textContent=entry.kind==='video'?'▷':'♡'; thumb.append(mark); }
+            if(entry.kind==='video') { const play=document.createElement('span'); play.className='play-mark'; play.textContent='▷'; play.setAttribute('aria-hidden','true'); thumb.append(play); }
+            button.append(thumb); button.addEventListener('click',()=>showMedia(entry));
+            const caption=document.createElement('figcaption'); const name=document.createElement('p'); name.className='guest-name'; name.textContent=entry.guestName; caption.append(name);
+            if(entry.caption) { const text=document.createElement('p'); text.className='guest-caption'; text.textContent=entry.caption; caption.append(text); }
+            figure.append(button,caption); $('gallery').append(figure);
+          }
+          $('gallery-status').className=result.items.length?'':'empty';
+          $('gallery-status').textContent=result.items.length?'':'As primeiras lembranças vão aparecer aqui depois de serem aprovadas pelo casal.';
+          $('previous').hidden=page===0; $('next').hidden=!result.hasMore; resize();
+        }).withFailureHandler(()=>{$('gallery-status').textContent='Não foi possível carregar as lembranças agora.'; $('previous').disabled=false; $('next').disabled=false; resize();}).listApproved(page);
+      }
+      $('ticket').value=ticket;
+      $('upload-form').addEventListener('submit',event=>{
+        event.preventDefault(); if(!connected || !$('upload-form').reportValidity()) return;
+        const file=$('media').files[0]; const isVideo=file && (/^video\//.test(file.type)||/\.(mp4|mov|webm)$/i.test(file.name));
+        if(!file || file.size>(isVideo?25:12)*1024*1024) {setStatus('Use uma foto de até 12 MB ou um vídeo de até 25 MB.',true);return;}
+        $('submit').disabled=true; setStatus('Enviando sua lembrança. Aguarde sem fechar esta página…');
+        google.script.run.withSuccessHandler(result=>{
+          $('submit').disabled=false;
+          if(!result || !result.ok) {setStatus(result && result.message || 'Não foi possível enviar agora.',true);return;}
+          ticket=result.ticket; $('ticket').value=ticket; $('media').value='';
+          setStatus('Recebemos sua lembrança! Ela ficará guardada e só aparecerá aqui após aprovação de Denner e Nágila.');
+        }).withFailureHandler(()=>{$('submit').disabled=false;setStatus('Não conseguimos confirmar o envio. Aguarde e tente novamente sem atualizar a página.',true);}).submitMemory($('upload-form'));
+      });
+      $('previous').addEventListener('click',()=>{page=Math.max(0,page-1);loadGallery();});
+      $('next').addEventListener('click',()=>{page++;loadGallery();});
+      $('close-viewer').addEventListener('click',closeMedia);
+      window.addEventListener('message',event=>{
+        if(event.origin!==parentOrigin || event.source!==window.top || !event.data || event.data.nonce!==nonce) return;
+        if(event.data.type==='connect' && !connected) {connected=true;$('host-message').hidden=true;$('content').hidden=false;loadGallery();resize();}
+        if(event.data.type==='pause') {const video=$('viewer-media').querySelector('video');if(video)video.pause();}
+      });
+      window.addEventListener('pagehide',()=>notify('media',{playing:false}));
+      if(window.ResizeObserver) new ResizeObserver(resize).observe(document.body);
+      notify('ready');
+    })();
+  </script>
+</body>
+</html>

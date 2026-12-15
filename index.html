@@ -28,9 +28,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="./assets/apresentacao-moldura-v2.webp" type="image/webp">
-  <link rel="stylesheet" href="./agradecimento.css?v=20261214r6">
-  <script defer src="./memorias-config.js?v=20261214r4"></script>
-  <script defer src="./agradecimento.js?v=20261214r6"></script>
+  <link rel="stylesheet" href="./agradecimento.css?v=20261214r7">
+  <script defer src="./memorias-config.js?v=20261214r7"></script>
+  <script defer src="./agradecimento.js?v=20261214r7"></script>
+  <script defer src="./convidados.js?v=20261214r7"></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para a mensagem</a>
@@ -288,6 +289,17 @@
         </div>
         <figcaption>Breno</figcaption>
       </figure>
+    </section>
+
+    <section id="memorias-convidados" class="guest-gallery-section section-shell" aria-labelledby="guest-gallery-title" hidden>
+      <div class="section-heading" data-reveal>
+        <svg class="memories-ornament" aria-hidden="true"><use href="#icon-chapter-divider"/></svg>
+        <p class="eyebrow">AS LEMBRANÇAS QUE VOCÊS GUARDARAM</p>
+        <h2 id="guest-gallery-title">Nosso dia, <em>pelo seu olhar.</em></h2>
+        <p>Se você registrou uma foto ou um vídeo do nosso casamento, compartilhe com a gente. Cada lembrança será recebida com carinho e aparecerá na galeria após nossa aprovação.</p>
+      </div>
+      <p id="convidados-status" class="guest-gallery-status" role="status">Preparando o espaço dos convidados…</p>
+      <iframe id="convidados-frame" class="guest-gallery-frame" title="Enviar lembranças e ver a galeria dos convidados" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
     </section>
 
     <section id="memorias" class="memories-section section-shell" aria-labelledby="memories-title">

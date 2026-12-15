@@ -330,6 +330,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #839bb3; outline-offs
 }
 
 /* Sombras leves de papel, com a luz vindo de cima. */
+.guest-gallery-section { padding-block: 74px 78px; border-top: 1px solid var(--line); }
+.guest-gallery-frame { display: block; width: min(100%, 920px); height: 650px; margin: 34px auto 0; border: 0; background: var(--paper); }
+.guest-gallery-status { margin: 26px auto 0; color: var(--muted); font-size: .875rem; }
+@media (max-width: 700px) { .guest-gallery-section { padding-block: 56px 62px; } }
+@media print { .guest-gallery-section { display: none; } }
 .hero-art > img { filter: drop-shadow(0 7px 10px #29476313); }
 .party-frames li > svg { filter: drop-shadow(0 3px 3px #6b5a3e14); }
 .professional-links .instagram-button { filter: drop-shadow(0 4px 5px #29476314); }

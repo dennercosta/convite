@@ -120,6 +120,7 @@
     let started = false;
     let pending = false;
     let videoActive = false;
+    let galleryPlaying = false;
     let fade;
     audio.volume = originalVolume;
     button.hidden = false;
@@ -137,11 +138,11 @@
     function stopFade() { window.clearInterval(fade); }
 
     async function play() {
-      if (pending || !wanted || videoActive || document.hidden) return;
+      if (pending || !wanted || videoActive || galleryPlaying || document.hidden) return;
       pending = true;
       try {
         await audio.play();
-        if (!wanted || videoActive || document.hidden) {
+        if (!wanted || videoActive || galleryPlaying || document.hidden) {
           audio.pause();
           return;
         }
@@ -195,6 +196,7 @@
     if (guestVideo) {
       guestVideo.addEventListener('play', () => {
         videoActive = true;
+        window.dispatchEvent(new Event('guest-memory-pause'));
         typingSound.setMediaActive(true);
         stopFade();
         audio.pause();
@@ -202,13 +204,24 @@
       const releaseVideo = () => {
         if (!videoActive) return;
         videoActive = false;
-        typingSound.setMediaActive(false);
+        typingSound.setMediaActive(galleryPlaying);
         if (wanted && !document.hidden) play();
       };
       guestVideo.addEventListener('pause', releaseVideo);
       guestVideo.addEventListener('ended', releaseVideo);
       guestVideo.addEventListener('error', releaseVideo);
     }
+    window.addEventListener('guest-memory-playback', event => {
+      galleryPlaying = !!(event.detail && event.detail.playing);
+      typingSound.setMediaActive(videoActive || galleryPlaying);
+      if (galleryPlaying) {
+        stopFade();
+        audio.pause();
+        if (guestVideo && !guestVideo.paused) guestVideo.pause();
+      } else if (wanted && !videoActive && !document.hidden) {
+        play();
+      }
+    });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         stopFade();
