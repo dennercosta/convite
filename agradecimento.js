@@ -121,14 +121,14 @@
     let pending = false;
     let videoActive = false;
     let fade;
-    audio.volume = 0;
+    audio.volume = originalVolume;
     button.hidden = false;
 
     function syncButton() {
       const playing = !audio.paused && !audio.ended;
-      const label = playing ? 'Pausar música' : 'Tocar música';
+      const label = wanted ? 'Desativar música' : 'Ativar música';
       button.classList.toggle('is-playing', playing);
-      button.setAttribute('aria-pressed', String(playing));
+      button.setAttribute('aria-pressed', String(wanted));
       button.setAttribute('aria-label', label);
       button.title = label;
       const text = button.querySelector('[data-music-label]');
@@ -152,7 +152,8 @@
           if (audio.volume >= originalVolume) stopFade();
         }, 100);
       } catch {
-        // O botão continua disponível se o navegador exigir um novo toque.
+        // Continua habilitada e tenta novamente na primeira interação.
+        if (!started) audio.volume = 0;
       } finally {
         pending = false;
         syncButton();
@@ -164,7 +165,7 @@
       document.removeEventListener('keydown', firstGesture);
     }
     function firstGesture(event) {
-      if (event.target instanceof Element && event.target.closest('.audio-control')) return;
+      if (event.target instanceof Element && event.target.closest('#musica-agradecimento')) return;
       if (event.type === 'keydown' && (event.ctrlKey || event.metaKey || event.altKey)) return;
       removeGestureListeners();
       typingSound.unlock();
@@ -178,20 +179,14 @@
     button.addEventListener('click', () => {
       removeGestureListeners();
       typingSound.unlock();
-      if (videoActive) {
-        wanted = true;
-        guestVideo.pause();
-        play();
-        return;
-      }
-      if (!audio.paused || pending) {
-        wanted = false;
+      wanted = !wanted;
+      if (!wanted) {
         stopFade();
         audio.pause();
         syncButton();
       } else {
-        wanted = true;
         play();
+        syncButton();
       }
     });
     audio.addEventListener('play', syncButton);
@@ -208,7 +203,7 @@
         if (!videoActive) return;
         videoActive = false;
         typingSound.setMediaActive(false);
-        if (started && wanted && !document.hidden) play();
+        if (wanted && !document.hidden) play();
       };
       guestVideo.addEventListener('pause', releaseVideo);
       guestVideo.addEventListener('ended', releaseVideo);
@@ -222,6 +217,10 @@
         play();
       }
     });
+    // Tenta já na abertura. Se houver bloqueio, o primeiro toque libera o som.
+    typingSound.unlock();
+    syncButton();
+    play();
   }
 
   function initTextAndReveal() {
@@ -398,5 +397,6 @@
   initMusic();
   initTextAndReveal();
 })();
+
 
 
