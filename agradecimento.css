@@ -350,3 +350,29 @@ a:focus-visible, button:focus-visible { outline: 3px solid #839bb3; outline-offs
 }
 
 
+
+/* Registros da homenagem, nas mesmas molduras de papel do convite. */
+.tribute-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: min(100%, 640px); margin: 34px auto 0; align-items: start; }
+.tribute-item { min-width: 0; }
+.tribute-frame { padding: 11px; }
+.tribute-frame video, .tribute-photo img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 16px 16px 1px 1px; background: var(--paper); }
+.tribute-photo { position: relative; display: block; width: 100%; border: 0; padding: 0; border-radius: 16px 16px 1px 1px; background: transparent; cursor: zoom-in; color: var(--ink); }
+.tribute-expand { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #b29a71; border-radius: 50%; background: #faf8f2ed; box-shadow: 0 3px 10px #29476320; }
+.tribute-expand svg { width: 21px; height: 21px; }
+.tribute-item figcaption { margin-top: 14px; color: var(--gold); font: 400 clamp(1.45rem, 3.8vw, 1.9rem)/1.35 'Great Vibes', var(--serif); }
+.memory-lightbox { position: fixed; inset: 0; width: fit-content; max-width: calc(100vw - 28px); max-height: calc(100dvh - 28px); margin: auto; padding: 16px; border: 1px solid #b29a71; border-radius: 22px; color: var(--ink); background: var(--paper); box-shadow: 0 20px 70px #122e4360; }
+.memory-lightbox::backdrop { background: #173148c9; backdrop-filter: blur(5px); }
+.memory-lightbox-content { display: grid; justify-items: center; gap: 12px; }
+.memory-lightbox-content img { display: block; width: auto; height: auto; max-width: min(720px, calc(100vw - 64px)); max-height: calc(100dvh - 150px); object-fit: contain; border-radius: 11px; }
+.memory-lightbox-close { justify-self: end; display: flex; align-items: center; gap: 6px; min-height: 38px; padding: 4px 12px; border: 1px solid #cdbb99; border-radius: 30px; color: var(--ink); background: transparent; cursor: pointer; font: 400 .8rem/1.5 var(--sans); }
+.memory-lightbox-close svg { width: 18px; height: 18px; }
+.memory-lightbox-content p { font: 500 1.2rem/1.4 var(--serif); }
+@media (max-width: 560px) {
+  .tribute-media { gap: 14px; margin-top: 28px; }
+  .tribute-frame { padding: 7px; border-radius: 20px 20px 5px 5px; }
+  .tribute-frame::before { inset: 3px; border-radius: 17px 17px 2px 2px; }
+  .tribute-frame video, .tribute-photo, .tribute-photo img { border-radius: 13px 13px 1px 1px; }
+  .tribute-expand { width: 31px; height: 31px; right: 7px; bottom: 7px; }
+}
+@media print { .memory-lightbox { display: none; } .tribute-item { break-inside: avoid; } }
+

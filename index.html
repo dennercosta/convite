@@ -28,9 +28,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="./assets/apresentacao-moldura-v2.webp" type="image/webp">
-  <link rel="stylesheet" href="./agradecimento.css?v=20261214r7">
+  <link rel="stylesheet" href="./agradecimento.css?v=20261215r12">
   <script defer src="./memorias-config.js?v=20261214r8"></script>
-  <script defer src="./agradecimento.js?v=20261214r7"></script>
+  <script defer src="./agradecimento.js?v=20261215r12"></script>
   <script defer src="./convidados.js?v=20261214r7"></script>
 </head>
 <body>
@@ -239,7 +239,7 @@
               <h3 id="chapter-equipes">Profissionais e equipes</h3>
             </div>
             <article class="thanks-note" data-reveal>
-            <h4>Ao cerimonial</h4>
+            <h4 id="hosana-cerimonial">Ao cerimonial</h4>
             <p class="honoree-names">Equipe Hosana Cerimonial</p>
             <p class="honoree-label">Representada por Guilherme</p>
             <div class="professional-links">
@@ -247,6 +247,26 @@
               <a class="instagram-button" href="https://www.instagram.com/gdesignfloral/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o perfil @gdesignfloral no Instagram"><svg class="instagram-frame" viewBox="0 0 360 94" preserveAspectRatio="none" aria-hidden="true"><path class="frame-outer" d="M34 7h292c0 12 10 21 25 21v38c-15 0-25 9-25 21H34c0-12-10-21-25-21V28c15 0 25-9 25-21Z"/><path class="frame-inner" d="M40 13h280c3 11 11 18 25 20v28c-14 2-22 9-25 20H40c-3-11-11-18-25-20V33c14-2 22-9 25-20Z"/></svg><svg class="instagram-icon" aria-hidden="true"><use href="#icon-instagram"/></svg><span class="instagram-copy"><span class="instagram-script">Instagram</span><span class="instagram-handle">@gdesignfloral</span></span></a>
             </div>
             <p data-typewriter>Obrigado por cuidarem da organização e por estarem atentos aos detalhes. O trabalho de vocês nos ajudou a viver e aproveitar o nosso casamento.</p>
+            <div class="tribute-media" aria-label="Registros com a equipe Hosana Cerimonial">
+              <figure class="tribute-item" data-reveal>
+                <div class="guest-video-frame tribute-frame">
+                  <button class="tribute-photo" type="button" data-open-hosana-photo aria-haspopup="dialog" aria-controls="hosana-photo-dialog" aria-label="Ampliar foto de Denner e Nágila com a equipe Hosana Cerimonial">
+                    <img src="./assets/hosana-equipe.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Denner e Nágila com a equipe Hosana Cerimonial">
+                    <span class="tribute-expand" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M10 5H5v5M18 5h5v5M5 18v5h5M23 18v5h-5M5 5l6 6M23 5l-6 6M5 23l6-6M23 23l-6-6"/></svg></span>
+                  </button>
+                </div>
+                <figcaption>Com a equipe</figcaption>
+              </figure>
+              <figure class="tribute-item" data-reveal>
+                <div class="guest-video-frame tribute-frame">
+                  <video id="memoria-hosana" data-memory-video controls playsinline preload="none" width="464" height="832" poster="./assets/hosana-homenagem-capa.jpg" aria-label="Vídeo de homenagem à equipe Hosana Cerimonial">
+                    <source src="./assets/hosana-homenagem.mp4" type="video/mp4">
+                    Seu navegador não consegue reproduzir este vídeo. <a href="./assets/hosana-homenagem.mp4">Abrir a homenagem</a>.
+                  </video>
+                </div>
+                <figcaption>Homenagem à equipe</figcaption>
+              </figure>
+            </div>
           </article>
             <article class="thanks-note" data-reveal>
             <h4>À fotografia</h4>
@@ -346,6 +366,13 @@
       </div>
     </footer>
   </main>
+  <dialog id="hosana-photo-dialog" class="memory-lightbox" aria-labelledby="hosana-photo-title">
+    <div class="memory-lightbox-content">
+      <button class="memory-lightbox-close" type="button" data-close-hosana-photo aria-label="Fechar foto ampliada" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><span>Fechar</span></button>
+      <img src="./assets/hosana-equipe.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Denner e Nágila com a equipe Hosana Cerimonial">
+      <p id="hosana-photo-title">Com a equipe Hosana Cerimonial</p>
+    </div>
+  </dialog>
   <audio id="trilha-casamento" src="./assets/musica-convite.mp3" loop preload="none"></audio>
   <button id="musica-agradecimento" class="music-toggle audio-control" type="button" aria-label="Desativar música" aria-pressed="true" title="Desativar música" hidden>
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 23V8l15-3v15M12 12l15-3"/><ellipse cx="8" cy="25" rx="4" ry="3"/><ellipse cx="23" cy="22" rx="4" ry="3"/></svg>
@@ -357,5 +384,6 @@
   </button>
 </body>
 </html>
+
 
 

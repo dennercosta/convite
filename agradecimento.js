@@ -112,7 +112,7 @@
   function initMusic() {
     const audio = document.getElementById('trilha-casamento');
     const button = document.getElementById('musica-agradecimento');
-    const guestVideo = document.getElementById('memoria-breno');
+    const memoryVideos = Array.from(document.querySelectorAll('video[data-memory-video], #memoria-breno'));
     if (!audio || !button) return;
 
     const originalVolume = 0.161;
@@ -120,6 +120,7 @@
     let started = false;
     let pending = false;
     let videoActive = false;
+    let activeVideo = null;
     let galleryPlaying = false;
     let fade;
     audio.volume = originalVolume;
@@ -193,23 +194,28 @@
     audio.addEventListener('play', syncButton);
     audio.addEventListener('pause', syncButton);
     audio.addEventListener('error', syncButton);
-    if (guestVideo) {
-      guestVideo.addEventListener('play', () => {
+    for (const video of memoryVideos) {
+      video.addEventListener('play', () => {
+        activeVideo = video;
         videoActive = true;
+        for (const other of memoryVideos) {
+          if (other !== video && !other.paused) other.pause();
+        }
         window.dispatchEvent(new Event('guest-memory-pause'));
         typingSound.setMediaActive(true);
         stopFade();
         audio.pause();
       });
       const releaseVideo = () => {
-        if (!videoActive) return;
+        if (activeVideo !== video) return;
+        activeVideo = null;
         videoActive = false;
         typingSound.setMediaActive(galleryPlaying);
         if (wanted && !document.hidden) play();
       };
-      guestVideo.addEventListener('pause', releaseVideo);
-      guestVideo.addEventListener('ended', releaseVideo);
-      guestVideo.addEventListener('error', releaseVideo);
+      video.addEventListener('pause', releaseVideo);
+      video.addEventListener('ended', releaseVideo);
+      video.addEventListener('error', releaseVideo);
     }
     window.addEventListener('guest-memory-playback', event => {
       galleryPlaying = !!(event.detail && event.detail.playing);
@@ -217,7 +223,7 @@
       if (galleryPlaying) {
         stopFade();
         audio.pause();
-        if (guestVideo && !guestVideo.paused) guestVideo.pause();
+        for (const video of memoryVideos) if (!video.paused) video.pause();
       } else if (wanted && !videoActive && !document.hidden) {
         play();
       }
@@ -407,9 +413,33 @@
     }
   }
 
+
+  function initTributePhoto() {
+    const button = document.querySelector('[data-open-hosana-photo]');
+    const dialog = document.getElementById('hosana-photo-dialog');
+    if (!button || !dialog) return;
+    button.addEventListener('click', () => {
+      if (typeof dialog.showModal !== 'function') {
+        window.open('./assets/hosana-equipe.webp', '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (!dialog.open) dialog.showModal();
+    });
+    dialog.querySelector('[data-close-hosana-photo]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => button.focus({ preventScroll: true }));
+  }
+
   initMusic();
   initTextAndReveal();
+  initTributePhoto();
 })();
+
 
 
 
