@@ -28,9 +28,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="./assets/apresentacao-moldura-v2.webp" type="image/webp">
-  <link rel="stylesheet" href="./agradecimento.css?v=20261214r3">
-  <script defer src="./memorias-config.js?v=20261214r3"></script>
-  <script defer src="./agradecimento.js?v=20261214r3"></script>
+  <link rel="stylesheet" href="./agradecimento.css?v=20261214r4">
+  <script defer src="./memorias-config.js?v=20261214r4"></script>
+  <script defer src="./agradecimento.js?v=20261214r4"></script>
 </head>
 <body>
   <a class="skip-link" href="#principal">Ir para a mensagem</a>
@@ -45,6 +45,12 @@
     <symbol id="icon-flower" viewBox="0 0 32 32"><path d="M16 17v13M16 25c-6 0-9-4-9-7 6 0 9 3 9 7M16 27c7 0 10-4 10-8-7 0-10 4-10 8"/><path d="M16 5c5-7 12 1 5 5 8 3 2 12-5 6-7 6-13-3-5-6-7-4 0-12 5-5Z"/></symbol>
     <symbol id="icon-camera" viewBox="0 0 32 32"><path d="M3 10h7l3-4h7l3 4h6v17H3V10Z"/><circle cx="16" cy="18" r="6"/></symbol>
     <symbol id="icon-film" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="m13 11 8 5-8 5v-10ZM8 5v22M24 5v22M3 11h5M3 21h5M24 11h5M24 21h5"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="6"/><circle cx="23.5" cy="8.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-chapter-divider" viewBox="0 0 240 38">
+      <path d="M7 20h57c15 0 23-9 35-9M233 20h-57c-15 0-23-9-35-9"/>
+      <path d="M51 20c4-10 10-11 15-10-1 6-5 10-11 10M70 18c6 7 12 7 16 2-5-4-10-5-14-3M189 20c-4-10-10-11-15-10 1 6 5 10 11 10M170 18c-6 7-12 7-16 2 5-4 10-5 14-3"/>
+      <path d="M120 29c-5-4-13-9-13-15a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 6-8 11-13 15Z"/>
+    </symbol>
   </svg>
 
   <header class="site-header">
@@ -99,28 +105,45 @@
           <h2 id="thanks-title">A quem esteve <em>com a gente.</em></h2>
           <p>Queremos deixar registrado nosso carinho por quem esteve perto, por quem ajudou nos preparativos e por quem cuidou de cada detalhe. Vocês fizeram parte desse dia.</p>
         </div>
+        <nav class="chapter-nav" aria-label="Agradecimentos por grupo">
+          <a href="#agradecer-familia">Família</a>
+          <a href="#agradecer-cerimonia">Cerimônia</a>
+          <a href="#agradecer-convidados">Convidados</a>
+          <a href="#agradecer-equipes">Equipes</a>
+        </nav>
         <div class="thanks-letter">
-          <article class="thanks-note" data-reveal>
-            <h3>Aos nossos pais</h3>
+          <section id="agradecer-familia" class="gratitude-chapter" aria-labelledby="chapter-familia">
+            <div class="chapter-heading" data-reveal>
+              <svg class="chapter-ornament" aria-hidden="true"><use href="#icon-chapter-divider"/></svg>
+              <h3 id="chapter-familia">Nossa família</h3>
+            </div>
+            <article class="thanks-note" data-reveal>
+            <h4>Aos nossos pais</h4>
             <div class="honoree-columns">
               <div><p class="honoree-label">Pais do noivo</p><p class="honoree-names">Leonardo Rufino<br>e Luciana Costa</p></div>
               <div><p class="honoree-label">Pais da noiva</p><p class="honoree-names">Gerson Vieira<br>e Nádia Silva</p></div>
             </div>
             <p data-typewriter>Obrigado pelo amor, pelo apoio e pelas orações que nos trouxeram até aqui. Em cada passo desta nova família, levamos um pouco de vocês.</p>
           </article>
-          <article class="thanks-note" data-reveal>
-            <h3>À Gilcienne</h3>
+            <article class="thanks-note" data-reveal>
+            <h4>À Gilcienne</h4>
             <p class="honoree-label">Madrasta do noivo</p>
             <p data-typewriter>Obrigado pelo carinho e por estar ao lado do Leonardo na entrada da cerimônia. Sua presença também faz parte das nossas lembranças desse dia.</p>
           </article>
-          <article class="thanks-note" data-reveal>
-            <h3>À minha tia-mãe e ao meu tio-pai</h3>
+            <article class="thanks-note" data-reveal>
+            <h4>À minha tia-mãe e ao meu tio-pai</h4>
             <p class="honoree-label">Com carinho, do noivo</p>
             <p class="honoree-names">Vanessa Reis e Wesley Reis</p>
             <p data-typewriter>Obrigado por tanto cuidado e por ocuparem um lugar tão importante na minha vida. Levo esse amor comigo na família que estamos construindo.</p>
           </article>
-          <article class="thanks-note" data-reveal>
-            <h3>Aos nossos padrinhos e madrinhas</h3>
+          </section>
+          <section id="agradecer-cerimonia" class="gratitude-chapter" aria-labelledby="chapter-cerimonia">
+            <div class="chapter-heading" data-reveal>
+              <svg class="chapter-ornament" aria-hidden="true"><use href="#icon-chapter-divider"/></svg>
+              <h3 id="chapter-cerimonia">Padrinhos e cerimônia</h3>
+            </div>
+            <article class="thanks-note" data-reveal>
+            <h4>Aos nossos padrinhos e madrinhas</h4>
             <div class="honoree-columns wedding-party">
               <div>
                 <p class="honoree-label">Do noivo</p>
@@ -133,8 +156,8 @@
             </div>
             <p data-typewriter>Foi muito especial ter vocês ao nosso lado. Obrigado por aceitarem fazer parte desse momento e por caminharem conosco com tanta amizade e carinho.</p>
           </article>
-          <article class="thanks-note" data-reveal>
-            <h3>A quem entrou com a gente</h3>
+            <article class="thanks-note" data-reveal>
+            <h4>A quem entrou com a gente</h4>
             <dl class="ceremony-roles">
               <div><dt>Petalista</dt><dd>Maria Elisa</dd></div>
               <div><dt>Noivinha</dt><dd>Alice</dd></div>
@@ -143,54 +166,66 @@
             </dl>
             <p data-typewriter>Vocês fizeram parte de momentos muito especiais da cerimônia. Obrigado pelo carinho e por estarem conosco nesse dia.</p>
           </article>
-          <article class="thanks-note" data-reveal>
-            <h3>Ao pastor e à missionária</h3>
+            <article class="thanks-note" data-reveal>
+            <h4>Ao pastor e à missionária</h4>
             <p class="honoree-names">Pastor José Freitas<br>e Miss. Ana Ester</p>
             <p data-typewriter>Obrigado pelas orações, pelas palavras e pelo cuidado conosco. Foi muito especial celebrar a nossa união diante de Deus com vocês.</p>
           </article>
-          <article class="thanks-note" data-reveal>
-            <h3>Ao cerimonial</h3>
+          </section>
+          <section id="agradecer-convidados" class="gratitude-chapter" aria-labelledby="chapter-convidados">
+            <div class="chapter-heading" data-reveal>
+              <svg class="chapter-ornament" aria-hidden="true"><use href="#icon-chapter-divider"/></svg>
+              <h3 id="chapter-convidados">Amigos e convidados</h3>
+            </div>
+            <article class="thanks-note" data-reveal>
+            <p data-typewriter>Obrigado por estarem com a gente. Cada abraço, sorriso e palavra de carinho tornou esse dia mais especial. Foi muito bom compartilhar esse momento com vocês.</p>
+          </article>
+          </section>
+          <section id="agradecer-equipes" class="gratitude-chapter" aria-labelledby="chapter-equipes">
+            <div class="chapter-heading" data-reveal>
+              <svg class="chapter-ornament" aria-hidden="true"><use href="#icon-chapter-divider"/></svg>
+              <h3 id="chapter-equipes">Profissionais e equipes</h3>
+            </div>
+            <article class="thanks-note" data-reveal>
+            <h4>Ao cerimonial</h4>
             <p class="honoree-names">Equipe Hosana Cerimonial</p>
             <p class="honoree-label">Representada por Guilherme</p>
             <div class="professional-links">
-              <a href="https://www.instagram.com/hosanamiranda_cerimonial/" target="_blank" rel="noopener noreferrer">@hosanamiranda_cerimonial</a>
-              <a href="https://www.instagram.com/gdesignfloral/" target="_blank" rel="noopener noreferrer">@gdesignfloral</a>
+              <a class="instagram-button" href="https://www.instagram.com/hosanamiranda_cerimonial/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o perfil @hosanamiranda_cerimonial no Instagram"><svg class="instagram-frame" viewBox="0 0 360 94" preserveAspectRatio="none" aria-hidden="true"><path class="frame-outer" d="M34 7h292c0 12 10 21 25 21v38c-15 0-25 9-25 21H34c0-12-10-21-25-21V28c15 0 25-9 25-21Z"/><path class="frame-inner" d="M40 13h280c3 11 11 18 25 20v28c-14 2-22 9-25 20H40c-3-11-11-18-25-20V33c14-2 22-9 25-20Z"/></svg><svg class="instagram-icon" aria-hidden="true"><use href="#icon-instagram"/></svg><span class="instagram-copy"><span class="instagram-script">Instagram</span><span class="instagram-handle">@hosanamiranda_cerimonial</span></span></a>
+              <a class="instagram-button" href="https://www.instagram.com/gdesignfloral/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o perfil @gdesignfloral no Instagram"><svg class="instagram-frame" viewBox="0 0 360 94" preserveAspectRatio="none" aria-hidden="true"><path class="frame-outer" d="M34 7h292c0 12 10 21 25 21v38c-15 0-25 9-25 21H34c0-12-10-21-25-21V28c15 0 25-9 25-21Z"/><path class="frame-inner" d="M40 13h280c3 11 11 18 25 20v28c-14 2-22 9-25 20H40c-3-11-11-18-25-20V33c14-2 22-9 25-20Z"/></svg><svg class="instagram-icon" aria-hidden="true"><use href="#icon-instagram"/></svg><span class="instagram-copy"><span class="instagram-script">Instagram</span><span class="instagram-handle">@gdesignfloral</span></span></a>
             </div>
             <p data-typewriter>Obrigado por cuidarem da organização e por estarem atentos aos detalhes. O trabalho de vocês nos ajudou a viver e aproveitar o nosso casamento.</p>
           </article>
-          <article class="thanks-note" data-reveal>
-            <h3>À fotografia</h3>
+            <article class="thanks-note" data-reveal>
+            <h4>À fotografia</h4>
             <p class="honoree-names">Ricardo Fotografia</p>
             <p class="honoree-label">Fotografia da cerimônia e making of</p>
-            <div class="professional-links"><a href="https://www.instagram.com/ricardolimaphotography/" target="_blank" rel="noopener noreferrer">@ricardolimaphotography</a></div>
+            <div class="professional-links"><a class="instagram-button" href="https://www.instagram.com/ricardolimaphotography/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o perfil @ricardolimaphotography no Instagram"><svg class="instagram-frame" viewBox="0 0 360 94" preserveAspectRatio="none" aria-hidden="true"><path class="frame-outer" d="M34 7h292c0 12 10 21 25 21v38c-15 0-25 9-25 21H34c0-12-10-21-25-21V28c15 0 25-9 25-21Z"/><path class="frame-inner" d="M40 13h280c3 11 11 18 25 20v28c-14 2-22 9-25 20H40c-3-11-11-18-25-20V33c14-2 22-9 25-20Z"/></svg><svg class="instagram-icon" aria-hidden="true"><use href="#icon-instagram"/></svg><span class="instagram-copy"><span class="instagram-script">Instagram</span><span class="instagram-handle">@ricardolimaphotography</span></span></a></div>
             <p data-typewriter>Obrigado por registrar a nossa cerimônia e os momentos do making of. Será muito especial reviver esse dia através do seu olhar.</p>
           </article>
-          <article class="thanks-note" data-reveal>
-            <h3>Aos nossos amigos e convidados</h3>
-            <p data-typewriter>Obrigado por estarem com a gente. Cada abraço, sorriso e palavra de carinho tornou esse dia mais especial. Foi muito bom compartilhar esse momento com vocês.</p>
-          </article>
-          <article class="thanks-note" data-reveal>
-            <h3>À equipe do buffet</h3>
+            <article class="thanks-note" data-reveal>
+            <h4>À equipe do buffet</h4>
             <p class="honoree-names">Vânia e equipe</p>
             <p data-typewriter>Obrigado pelo cuidado com o preparo, com o serviço e com os nossos convidados. Vocês ajudaram a receber com carinho as pessoas que amamos.</p>
           </article>
-          <article class="thanks-note" data-reveal>
-            <h3>À equipe de decoração</h3>
+            <article class="thanks-note" data-reveal>
+            <h4>À equipe de decoração</h4>
             <p class="honoree-names">BeG Decorações</p>
-            <div class="professional-links"><a href="https://www.instagram.com/begdecor/" target="_blank" rel="noopener noreferrer">@begdecor</a></div>
+            <div class="professional-links"><a class="instagram-button" href="https://www.instagram.com/begdecor/" target="_blank" rel="noopener noreferrer" aria-label="Abrir o perfil @begdecor no Instagram"><svg class="instagram-frame" viewBox="0 0 360 94" preserveAspectRatio="none" aria-hidden="true"><path class="frame-outer" d="M34 7h292c0 12 10 21 25 21v38c-15 0-25 9-25 21H34c0-12-10-21-25-21V28c15 0 25-9 25-21Z"/><path class="frame-inner" d="M40 13h280c3 11 11 18 25 20v28c-14 2-22 9-25 20H40c-3-11-11-18-25-20V33c14-2 22-9 25-20Z"/></svg><svg class="instagram-icon" aria-hidden="true"><use href="#icon-instagram"/></svg><span class="instagram-copy"><span class="instagram-script">Instagram</span><span class="instagram-handle">@begdecor</span></span></a></div>
             <p data-typewriter>Obrigado por darem forma ao que sonhamos. O cuidado de vocês com cada detalhe fez parte da beleza desse dia e das lembranças que vamos guardar.</p>
           </article>
-          <article class="thanks-note" data-reveal>
-            <h3>A todos que fizeram acontecer</h3>
+            <article class="thanks-note" data-reveal>
+            <h4>A todos que fizeram acontecer</h4>
             <p data-typewriter>A quem cuidou do vídeo, da música, do espaço e de tantos detalhes nos bastidores: muito obrigado. Temos carinho e gratidão por cada pessoa que fez parte desse dia.</p>
           </article>
+          </section>
         </div>
-        <p class="thanks-closing" data-reveal>Com carinho,<br><em>Denner &amp; Nágila</em></p>
       </div>
     </section>
 
     <section id="memorias" class="memories-section section-shell" aria-labelledby="memories-title">
       <div class="section-heading" data-reveal>
+        <svg class="memories-ornament" aria-hidden="true"><use href="#icon-chapter-divider"/></svg>
         <p class="eyebrow">PARA REVIVER CADA INSTANTE</p>
         <h2 id="memories-title">Nossas fotos <em>e vídeos.</em></h2>
         <p data-media-intro>Em breve, disponibilizaremos neste espaço as fotos e os vídeos do nosso casamento. Volte para reviver conosco os abraços, os sorrisos e a alegria desse dia.</p>
@@ -217,13 +252,15 @@
       <p class="memories-note" data-media-note>As fotos e os vídeos ainda estão sendo preparados. Assim que estiverem disponíveis, os links aparecerão aqui.</p>
     </section>
 
-    <footer class="site-footer">
+    <footer class="site-footer" aria-labelledby="closing-title">
       <div class="footer-inner section-shell" data-reveal>
         <svg class="footer-heart" aria-hidden="true"><use href="#icon-heart"/></svg>
         <p class="eyebrow">COM AMOR E GRATIDÃO</p>
+        <h2 id="closing-title">Obrigado por viverem<br><em>esse dia com a gente.</em></h2>
+        <p class="footer-message" data-typewriter>Foi muito bom ter vocês conosco. Seguimos para essa nova etapa levando o carinho de cada um.</p>
         <p class="footer-names">Denner <span>&amp;</span> Nágila</p>
-        <p>Nosso casamento aconteceu em um dia.<br>O carinho de vocês ficará conosco por toda a vida.</p>
-        <span class="footer-date">12 · 12 · 2026</span>
+        <time class="footer-date" datetime="2026-12-12">12 · 12 · 2026</time>
+        <svg class="footer-ornament" aria-hidden="true"><use href="#icon-chapter-divider"/></svg>
         <a class="footer-top" href="#inicio">Voltar ao início</a>
       </div>
     </footer>
@@ -239,4 +276,3 @@
   </button>
 </body>
 </html>
-
