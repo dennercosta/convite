@@ -377,3 +377,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #839bb3; outline-offs
 }
 @media print { .memory-lightbox { display: none; } .tribute-item { break-inside: avoid; } }
 
+
+/* Destaque para a prévia disponibilizada pelos fotógrafos. */
+.photo-preview { margin: 26px auto 0; padding: 24px clamp(16px, 4vw, 28px); max-width: 510px; border: 1px solid #b6c4ce; border-radius: 6px; background: #eef2f5; }
+.photo-preview h3 { margin: 8px auto 12px; max-width: 400px; font-size: clamp(1.9rem, 3vw, 2.25rem); }
+.photo-preview > p:not(.eyebrow) { font-size: 1rem; line-height: 1.7; }
+.hero .photo-preview-button { gap: 10px; max-width: 100%; min-height: 50px; margin-top: 20px; padding: 12px 20px; border: 1px solid var(--ink); border-radius: 3px; color: #fff; background: var(--ink); font-size: 1rem; }
+.hero .photo-preview-button:hover { border-color: #3e5d79; color: #fff; background: #3e5d79; }
+.photo-preview-button svg { width: 24px; height: 24px; flex-shrink: 0; }
