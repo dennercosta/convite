@@ -462,3 +462,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #839bb3; outline-offs
 @media (max-width: 560px) {
   .family-photos-pair { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Foto vertical das testemunhas do casamento civil. */
+.civil-photo { max-width: 420px; }
+.civil-photo .honoree-photo > img { aspect-ratio: auto; }
