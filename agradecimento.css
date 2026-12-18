@@ -455,3 +455,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid #839bb3; outline-offs
   .honoree-photo { box-shadow: none; }
   .honoree-photo-hint { display: none; }
 }
+
+/* Registros da família e das crianças. */
+.family-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; width: 100%; max-width: 630px; margin: 0 auto 26px; }
+.family-photos-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) {
+  .family-photos-pair { grid-template-columns: minmax(0, 1fr); }
+}
