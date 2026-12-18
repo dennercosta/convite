@@ -5,6 +5,7 @@
   const config = window.MEMORIAS_CASAMENTO || {};
   const cards = [
     { key: 'album', url: config.albumUrl },
+    { key: 'reception', url: config.receptionUrl },
     { key: 'video', url: config.videoUrl }
   ];
   let published = 0;
@@ -13,18 +14,20 @@
     let url;
     try { url = new URL(card.url.trim()); } catch { continue; }
     if (url.protocol !== 'https:' || url.username || url.password) continue;
-    const link = document.querySelector('[data-media-link="' + card.key + '"]');
+    const links = document.querySelectorAll('[data-media-link="' + card.key + '"]');
     const status = document.querySelector('[data-media-status="' + card.key + '"]');
-    if (!link || !status) continue;
-    link.href = url.href;
-    link.hidden = false;
-    status.textContent = 'Já disponível';
+    if (!links.length || !status) continue;
+    for (const link of links) {
+      link.href = url.href;
+      link.hidden = false;
+    }
+    status.textContent = card.key === 'video' ? 'Já disponível' : 'Prévia disponível';
     published += 1;
   }
   const note = document.querySelector('[data-media-note]');
-  if (note && published === 1) {
+  if (note && published > 0 && published < cards.length) {
     note.textContent = 'Uma parte das nossas lembranças já está disponível. Os demais registros serão compartilhados por aqui em breve.';
-  } else if (note && published === 2) {
+  } else if (note && published === cards.length) {
     note.textContent = 'Nossas lembranças estão prontas para serem compartilhadas. Obrigado por fazerem parte de cada uma delas.';
   }
   const intro = document.querySelector('[data-media-intro]');
