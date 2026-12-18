@@ -9,6 +9,7 @@
     { key: 'video', url: config.videoUrl }
   ];
   let published = 0;
+  const availableMedia = new Set();
   for (const card of cards) {
     if (typeof card.url !== 'string' || !card.url.trim()) continue;
     let url;
@@ -21,18 +22,22 @@
       link.href = url.href;
       link.hidden = false;
     }
-    status.textContent = card.key === 'video' ? 'Já disponível' : 'Prévia disponível';
+    status.textContent = card.key === 'video' ? 'Já disponível' : 'Álbum completo disponível';
+    availableMedia.add(card.key);
     published += 1;
   }
+  const photoAlbumsReady = availableMedia.has('album') && availableMedia.has('reception');
   const note = document.querySelector('[data-media-note]');
-  if (note && published > 0 && published < cards.length) {
-    note.textContent = 'Uma parte das nossas lembranças já está disponível. Os demais registros serão compartilhados por aqui em breve.';
-  } else if (note && published === cards.length) {
-    note.textContent = 'Nossas lembranças estão prontas para serem compartilhadas. Obrigado por fazerem parte de cada uma delas.';
+  if (note && photoAlbumsReady) {
+    note.textContent = 'Os álbuns definitivos da cerimônia e da festa já estão disponíveis. Obrigado por reviverem esse dia com a gente.';
+  } else if (note && published > 0) {
+    note.textContent = 'Acesse os registros disponíveis nos links acima. Obrigado por fazerem parte desse dia.';
   }
   const intro = document.querySelector('[data-media-intro]');
   if (intro && published > 0) {
-    intro.textContent = 'Reviva conosco os abraços, os sorrisos e a alegria desse dia. Os registros disponíveis estão nos links abaixo.';
+    intro.textContent = photoAlbumsReady
+      ? 'Os álbuns definitivos da cerimônia e da festa já estão disponíveis. Escolha o álbum para reviver os abraços, os sorrisos e a alegria desse dia.'
+      : 'Reviva conosco os abraços, os sorrisos e a alegria desse dia. Os registros disponíveis estão nos links abaixo.';
   }
 
   function createTypingSound() {
