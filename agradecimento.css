@@ -432,3 +432,26 @@ a:focus-visible, button:focus-visible { outline: 3px solid #839bb3; outline-offs
 .hero { display: flex; flex-direction: column; gap: 28px; padding-block: 24px 56px; }
 .hero > .wedding-portrait { width: min(100%, 420px); margin: 0; align-self: center; }
 .hero > .hero-copy { padding-block: 0; }
+
+/* Fotos dos padrinhos e dos pastores, acima dos nomes. */
+.party-frames { gap: 26px; }
+.party-frames li { min-height: 0; padding: 0; display: flex; flex-direction: column; align-items: stretch; }
+.party-name { position: relative; display: grid; place-items: center; isolation: isolate; min-height: 108px; padding: 28px 20px; }
+.party-name > svg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: #a38a61; }
+.honoree-photo { display: block; position: relative; padding: 10px; border: 1px solid #b99b61; border-radius: 20px; background: linear-gradient(135deg, #fff8e7, #d6bc83 28%, #fff1ca 55%, #bea069); box-shadow: 0 6px 20px #29476319; cursor: zoom-in; text-decoration: none; overflow: hidden; }
+.honoree-photo > img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 11px; }
+.honoree-photo-trim { position: absolute; inset: 0; width: 100%; height: 100%; color: #8e6d32; stroke-width: 1.5; pointer-events: none; }
+.honoree-photo-hint { position: absolute; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid #fff8; border-radius: 20px; background: #173148e6; color: #fff; font: 500 .875rem/1.5 var(--sans); }
+.honoree-photo-hint svg { width: 18px; height: 18px; }
+.honoree-photo:hover, .honoree-photo:focus-visible { box-shadow: 0 9px 28px #29476330; }
+.pastoral-photo { width: min(100%, 630px); margin: 0 auto 26px; }
+.honoree-lightbox .memory-lightbox-content img { max-width: min(1280px, calc(100vw - 64px)); }
+.honoree-lightbox .memory-lightbox-close { min-height: 44px; font-size: .875rem; }
+@media (max-width: 560px) {
+  .wedding-party { width: 100%; max-width: 460px; }
+  .party-name { min-height: 112px; }
+}
+@media print {
+  .honoree-photo { box-shadow: none; }
+  .honoree-photo-hint { display: none; }
+}

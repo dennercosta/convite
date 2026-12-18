@@ -438,6 +438,39 @@
     dialog.addEventListener('close', () => button.focus({ preventScroll: true }));
   }
 
+  function initHonoreePhotos() {
+    const dialog = document.getElementById('honoree-photo-dialog');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+    const image = dialog.querySelector('[data-honoree-dialog-image]');
+    const title = document.getElementById('honoree-photo-title');
+    const close = dialog.querySelector('[data-close-honoree-photo]');
+    if (!image || !title || !close) return;
+    let opener;
+    document.querySelectorAll('[data-open-honoree-photo]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        opener = link;
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
+        title.textContent = link.dataset.photoCaption;
+        if (!dialog.open) dialog.showModal();
+      });
+    });
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      image.removeAttribute('src');
+      if (opener) opener.focus({ preventScroll: true });
+    });
+  }
+
+  initHonoreePhotos();
   initMusic();
   initTextAndReveal();
   initTributePhoto();
