@@ -466,3 +466,53 @@ a:focus-visible, button:focus-visible { outline: 3px solid #839bb3; outline-offs
 /* Foto vertical das testemunhas do casamento civil. */
 .civil-photo { max-width: 420px; }
 .civil-photo .honoree-photo > img { aspect-ratio: auto; }
+
+/* Capas dos álbuns: passe-partout azul, medalhão e detalhes de convite. */
+.album-cover {
+  position: relative; display: block; margin: 7px auto 28px; padding: 30px 14px 13px;
+  color: #ead7ad; background: linear-gradient(145deg, #345571, #203b53);
+  border: 1px solid #c5a76b; border-radius: 48% 48% 14px 14px / 34px 34px 14px 14px;
+  box-shadow: 0 12px 26px #203b5320, inset 0 0 0 5px #294763, inset 0 0 0 6px #c9b27c;
+  text-decoration: none; transition: transform .25s ease, box-shadow .25s ease;
+}
+.album-cover::before, .album-cover::after {
+  content: '✧'; position: absolute; top: 6px; color: #e4c78b; font: 22px/1 Georgia, serif;
+}
+.album-cover::before { left: 21%; }
+.album-cover::after { right: 21%; }
+.album-cover-crest {
+  position: absolute; z-index: 1; top: -19px; left: 50%; transform: translateX(-50%) rotate(45deg);
+  display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d3b77e;
+  border-radius: 12px; background: #294763; box-shadow: 0 0 0 4px var(--paper, #faf8f2);
+}
+.album-cover-crest svg { width: 26px; height: 26px; transform: rotate(-45deg); }
+.album-cover-photo { display: block; overflow: hidden; border: 1px solid #e4cf9d; border-radius: 7px; }
+.album-cover-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 933; }
+.album-cover-caption { display: block; padding-top: 10px; font: 400 1.25rem/1.25 var(--serif); }
+.album-cover-caption i { color: #f3dfae; }
+.album-cover-caption > span { display: block; margin-top: 5px; font: .57rem/1.5 var(--sans); letter-spacing: .25em; }
+.album-cover-festa { background: linear-gradient(145deg, #3b5670, #263f54); }
+.album-cover:hover { transform: translateY(-4px); box-shadow: 0 16px 30px #203b5329, inset 0 0 0 5px #294763, inset 0 0 0 6px #e8d29e; }
+.album-cover:focus-visible { outline: 3px solid #9c7839; outline-offset: 6px; }
+.memory-card-video { grid-column: 1 / -1; width: min(100%, 480px); margin-inline: auto; }
+.memory-card-video .memory-illustration { height: 115px; margin-bottom: 18px; }
+.button.album-button { position: relative; isolation: isolate; overflow: visible; }
+.album-button > .album-button-border {
+  position: absolute; z-index: -1; inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px);
+  pointer-events: none; overflow: visible; color: #a78746;
+}
+.album-button-border rect {
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 8 5;
+  vector-effect: non-scaling-stroke; animation: albumBorderFlow 5s linear infinite;
+  filter: drop-shadow(0 0 3px #d6b26770);
+}
+.album-button-party > .album-button-border { color: #a17b35; }
+@keyframes albumBorderFlow { to { stroke-dashoffset: -26; } }
+@media (max-width: 700px) {
+  .album-cover { margin-top: 12px; }
+  .memory-card-video { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album-cover, .album-cover:hover { transform: none; transition: none; }
+  .album-button-border rect { animation: none; }
+}

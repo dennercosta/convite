@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="./assets/casal-casamento.webp" type="image/webp">
-  <link rel="stylesheet" href="./agradecimento.css?v=20261218r5">
+  <link rel="stylesheet" href="./agradecimento.css?v=20261218r6">
   <script defer src="./memorias-config.js?v=20261218r1"></script>
   <script defer src="./agradecimento.js?v=20261218r6"></script>
   <script defer src="./convidados.js?v=20261214r7"></script>
@@ -116,8 +116,8 @@
           <h3 id="photo-preview-title">As fotos da cerimônia e da festa já chegaram!</h3>
           <p>Escolha o álbum e venha reviver com a gente esse dia tão especial.</p>
           <div class="photo-preview-actions" aria-label="Álbuns de fotos do casamento">
-            <a class="button album-button " data-media-link="album" href="https://drive.google.com/drive/folders/1ZYWAjvuA9DzD9LdQXrSCCkAQZl341uo-?usp=sharing" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-camera"/></svg><span>Fotos da cerimônia<span class="sr-only"> (abre em nova aba)</span></span></a>
-            <a class="button album-button album-button-party" data-media-link="reception" href="https://drive.google.com/drive/folders/1keSU8hf5wjrGJEdT9sNufmXJieFB7gon?usp=sharing" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-camera"/></svg><span>Fotos da festa<span class="sr-only"> (abre em nova aba)</span></span></a>
+            <a class="button album-button " data-media-link="album" href="https://drive.google.com/drive/folders/1ZYWAjvuA9DzD9LdQXrSCCkAQZl341uo-?usp=sharing" target="_blank" rel="noopener noreferrer"><svg class="album-button-border" aria-hidden="true" focusable="false"><rect x="2%" y="6%" width="96%" height="88%" rx="7" pathLength="100"/></svg><svg aria-hidden="true"><use href="#icon-camera"/></svg><span>Fotos da cerimônia<span class="sr-only"> (abre em nova aba)</span></span></a>
+            <a class="button album-button album-button-party" data-media-link="reception" href="https://drive.google.com/drive/folders/1keSU8hf5wjrGJEdT9sNufmXJieFB7gon?usp=sharing" target="_blank" rel="noopener noreferrer"><svg class="album-button-border" aria-hidden="true" focusable="false"><rect x="2%" y="6%" width="96%" height="88%" rx="7" pathLength="100"/></svg><svg aria-hidden="true"><use href="#icon-camera"/></svg><span>Fotos da festa<span class="sr-only"> (abre em nova aba)</span></span></a>
           </div>
         </aside>
         <a class="text-link" href="#agradecimentos">Uma mensagem para vocês</a>
@@ -345,26 +345,28 @@
       </div>
       <div class="memories-grid">
         <article class="memory-card" data-reveal>
-          <div class="memory-illustration photo-illustration" aria-hidden="true">
-            <div class="photo-outline photo-outline-back"></div>
-            <div class="photo-outline photo-outline-front"><svg><use href="#icon-camera"/></svg></div>
-          </div>
+          <a class="album-cover album-cover-cerimonia" data-media-link="album" href="https://drive.google.com/drive/folders/1ZYWAjvuA9DzD9LdQXrSCCkAQZl341uo-?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Abrir o álbum completo da cerimônia (nova aba)">
+            <span class="album-cover-crest" aria-hidden="true"><svg><use href="#icon-rings"/></svg></span>
+            <span class="album-cover-photo"><img src="./assets/capa-album-cerimonia.webp" width="1400" height="933" loading="lazy" decoding="async" alt="O beijo de Denner e Nágila durante a cerimônia"></span>
+            <span class="album-cover-caption" aria-hidden="true">Denner <i>&amp;</i> Nágila <span>12 · 12 · 2026</span></span>
+          </a>
           <span class="availability" data-media-status="album">Álbum completo disponível</span>
           <h3>Fotos da cerimônia</h3>
           <p>O nosso sim, o making of e a emoção de celebrar nossa união.</p>
-          <a class="button album-button media-link" data-media-link="album" href="https://drive.google.com/drive/folders/1ZYWAjvuA9DzD9LdQXrSCCkAQZl341uo-?usp=sharing" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-camera"/></svg><span>Ver fotos da cerimônia<span class="sr-only"> (abre em nova aba)</span></span></a>
+          <a class="button album-button media-link" data-media-link="album" href="https://drive.google.com/drive/folders/1ZYWAjvuA9DzD9LdQXrSCCkAQZl341uo-?usp=sharing" target="_blank" rel="noopener noreferrer"><svg class="album-button-border" aria-hidden="true" focusable="false"><rect x="2%" y="6%" width="96%" height="88%" rx="7" pathLength="100"/></svg><svg aria-hidden="true"><use href="#icon-camera"/></svg><span>Ver fotos da cerimônia<span class="sr-only"> (abre em nova aba)</span></span></a>
         </article>
         <article class="memory-card" data-reveal>
-          <div class="memory-illustration photo-illustration" aria-hidden="true">
-            <div class="photo-outline photo-outline-back"></div>
-            <div class="photo-outline photo-outline-front"><svg><use href="#icon-camera"/></svg></div>
-          </div>
+          <a class="album-cover album-cover-festa" data-media-link="reception" href="https://drive.google.com/drive/folders/1keSU8hf5wjrGJEdT9sNufmXJieFB7gon?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Abrir o álbum completo da festa (nova aba)">
+            <span class="album-cover-crest" aria-hidden="true"><svg><use href="#icon-flower"/></svg></span>
+            <span class="album-cover-photo"><img src="./assets/capa-album-festa.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Nágila no momento do buquê, com os convidados na festa"></span>
+            <span class="album-cover-caption" aria-hidden="true">Denner <i>&amp;</i> Nágila <span>12 · 12 · 2026</span></span>
+          </a>
           <span class="availability" data-media-status="reception">Álbum completo disponível</span>
           <h3>Fotos da festa</h3>
           <p>Os abraços, os encontros e a alegria de comemorar com quem amamos.</p>
-          <a class="button album-button media-link album-button-party" data-media-link="reception" href="https://drive.google.com/drive/folders/1keSU8hf5wjrGJEdT9sNufmXJieFB7gon?usp=sharing" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#icon-camera"/></svg><span>Ver fotos da festa<span class="sr-only"> (abre em nova aba)</span></span></a>
+          <a class="button album-button media-link album-button-party" data-media-link="reception" href="https://drive.google.com/drive/folders/1keSU8hf5wjrGJEdT9sNufmXJieFB7gon?usp=sharing" target="_blank" rel="noopener noreferrer"><svg class="album-button-border" aria-hidden="true" focusable="false"><rect x="2%" y="6%" width="96%" height="88%" rx="7" pathLength="100"/></svg><svg aria-hidden="true"><use href="#icon-camera"/></svg><span>Ver fotos da festa<span class="sr-only"> (abre em nova aba)</span></span></a>
         </article>
-        <article class="memory-card" data-reveal>
+        <article class="memory-card memory-card-video" data-reveal>
           <div class="memory-illustration film-illustration" aria-hidden="true"><div class="film-outline"><svg><use href="#icon-film"/></svg></div></div>
           <span class="availability" data-media-status="video">Em breve</span>
           <h3>O vídeo do nosso casamento</h3>
