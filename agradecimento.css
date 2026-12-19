@@ -468,6 +468,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #839bb3; outline-offs
 .civil-photo .honoree-photo > img { aspect-ratio: auto; }
 
 /* Capas dos álbuns: passe-partout azul, medalhão e detalhes de convite. */
+.memories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1040px; gap: 40px; }
 .album-cover {
   position: relative; display: block; margin: 7px auto 28px; padding: 30px 14px 13px;
   color: #ead7ad; background: linear-gradient(145deg, #345571, #203b53);
@@ -509,6 +510,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #839bb3; outline-offs
 .album-button-party > .album-button-border { color: #a17b35; }
 @keyframes albumBorderFlow { to { stroke-dashoffset: -26; } }
 @media (max-width: 700px) {
+  .memories-grid { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
   .album-cover { margin-top: 12px; }
   .memory-card-video { grid-column: auto; }
 }
